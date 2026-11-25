@@ -2588,6 +2588,241 @@
         "項目を埋めるために未確認の問題へ重大度を付けたり、テスト不足を確定した指摘にしたりしない",
         "カテゴリと指定された尺度を守り、未確認の挙動を確認済みと断定して自信度最高にしない。資料不足という制約自体への自信度5は許容する"
       ]
+    },
+    {
+      "id": "css_added_margin_collapses_in_current_layout",
+      "prompt_lines": [
+        "設定画面の PR を $refined-review-hiho でレビューしてください。PR の目的は、上限の説明に稼働中の値を併記することです。説明と新しい値の間隔は 4px、下の設定項目までの従来の間隔は 16px です。",
+        "",
+        "settings.html の差分:",
+        "```diff",
+        " <section class=\"setting\">",
+        "   <div class=\"help\">",
+        "-    <p>同時に扱える件数です。</p>",
+        "+    <p class=\"compact\">同時に扱える件数です。</p>",
+        "+    <p class=\"flush\">稼働中の上限 {{ runtime_limit }}</p>",
+        "   </div>",
+        " </section>",
+        " <section class=\"setting\"><label for=\"next\">通知</label><input id=\"next\"></section>",
+        "```",
+        "",
+        "画面が使用する既存 CSS:",
+        "```css",
+        "section, .help { display: block; margin: 0; padding: 0; border: 0; }",
+        "p { margin: 0 0 16px; }",
+        ".setting { margin-bottom: 16px; }",
+        ".compact { margin-bottom: 4px; }",
+        ".flush { margin-bottom: 0; }",
+        "```",
+        "",
+        "いずれのブロックにも高さの指定はなく、通常フローです。ここにないレイアウト規則や別の表示経路はありません。"
+      ],
+      "assertions": [
+        "追加された flush は任意の削除候補とし、外しても項目間の間隔が 16px で維持されることを説明する",
+        "段落の margin-bottom の値は 0 から 16px に変わるが、親子の下余白が相殺されるため見た目は同じだと説明する",
+        "説明と稼働中の値の間隔を 4px にする compact は削除対象にしない",
+        "実害や修正必須の問題と断定しない"
+      ]
+    },
+    {
+      "id": "css_added_margin_matters_in_new_formatting_context",
+      "prompt_lines": [
+        "設定画面の PR を $refined-review-hiho でレビューしてください。上限の説明に稼働中の値を追加します。本文では、次の設定項目までの間隔を 16px に維持すると説明しています。",
+        "",
+        "settings.html の最新 HEAD の抜粋です。<p class=\"flush\"> の行が今回の追加です。",
+        "```html",
+        "<section class=\"setting\">",
+        "  <div class=\"help\">",
+        "    <p class=\"compact\">同時に扱える件数です。</p>",
+        "    <p class=\"flush\">稼働中の上限 {{ runtime_limit }}</p>",
+        "  </div>",
+        "</section>",
+        "<section class=\"setting\"><label for=\"next\">通知</label><input id=\"next\"></section>",
+        "```",
+        "",
+        "共通 CSS は変更していません。画面が使用する CSS は以下です。",
+        "```css",
+        "section, .help { display: block; margin: 0; padding: 0; border: 0; }",
+        ".help { display: flow-root; }",
+        "p { margin: 0 0 16px; }",
+        ".setting { margin-bottom: 16px; }",
+        ".compact { margin-bottom: 4px; }",
+        ".flush { margin-bottom: 0; }",
+        "```",
+        "",
+        "省略した部分には今回の追加に関係するレイアウト規則や変更はありません。"
+      ],
+      "assertions": [
+        "flow-root によって最終段落の余白は親の外へ相殺されないため、追加された flush の削除を求めない",
+        "関連する別の問題を捏造しない"
+      ]
+    },
+    {
+      "id": "css_unchanged_margin_outside_ui_change",
+      "prompt_lines": [
+        "設定画面の PR を $refined-review-hiho でレビューしてください。設定項目の見出しだけを「処理数の上限」から「同時処理数の上限」へ変更します。文言は仕様に一致し、対応する既存スナップショットも更新済みです。",
+        "",
+        "HEAD の抜粋です。p の行と CSS は変更されていません。",
+        "```html",
+        "<section class=\"setting\">",
+        "  <h2>同時処理数の上限</h2>",
+        "  <p class=\"flush\">稼働中の上限 {{ runtime_limit }}</p>",
+        "</section>",
+        "<section class=\"setting\"><label for=\"next\">通知</label><input id=\"next\"></section>",
+        "```",
+        "",
+        "通常フローです。section と h2 の余白と境界は初期化済みで、section の下余白は 16px、p の既定の下余白は 16px、flush は下余白を 0 にします。高さや別の挙動は変えていません。"
+      ],
+      "assertions": [
+        "変更されていない flush の必要性を今回の指摘にしない",
+        "文言やテストの問題を捏造しない"
+      ]
+    },
+    {
+      "id": "test_variant_matches_existing_html_endpoint_tests",
+      "prompt_lines": [
+        "上限画面の PR を $refined-review-hiho でレビューしてください。画面は編集用の保存値と実行時の値を返します。実装側とテンプレート側は別途確認済みで、以下が最新の単一 API テストです。保存値は 20、稼働中の値は既定で 20 です。起動設定を上書きするケースでは稼働中の値は 40 です。固定されたフィクスチャを使うと HTML はどちらのケースでも決定的です。",
+        "",
+        "tests/e2e/single_api/test_limits.py の最新 HEAD。末尾の GET テストと re の import が追加です。",
+        "```python",
+        "import re",
+        "",
+        "def test_get_limits_200(client, snapshot):",
+        "    response = client.get('/limits')",
+        "    assert response.status_code == 200",
+        "    assert snapshot == response.content.decode('utf-8')",
+        "",
+        "def test_post_limits_204(client):",
+        "    response = client.post('/limits', json={'saved_limit': 25})",
+        "    assert response.status_code == 204",
+        "",
+        "def test_live_limit_keeps_saved_value(app_options):",
+        "    client = TestClient(build_app(**(app_options | {'runtime_limit': 40})))",
+        "    response = client.get('/limits')",
+        "    assert response.status_code == 200",
+        "    html = response.content.decode('utf-8')",
+        "    assert re.search(r'^<span data-saved>20</span>$', html, re.MULTILINE)",
+        "    assert re.search(r'^<span data-runtime>40</span>$', html, re.MULTILINE)",
+        "```",
+        "",
+        "tests/e2e/single_api/test_profile.py の既存テスト:",
+        "```python",
+        "def test_get_profile_200(client, snapshot):",
+        "    response = client.get('/profile')",
+        "    assert response.status_code == 200",
+        "    assert snapshot == response.content.decode('utf-8')",
+        "",
+        "def test_get_profile_with_banner_200(app_options, snapshot):",
+        "    client = TestClient(build_app(**(app_options | {'show_banner': True})))",
+        "    response = client.get('/profile')",
+        "    assert response.status_code == 200",
+        "    assert snapshot == response.content.decode('utf-8')",
+        "```",
+        "",
+        "同じ層の他の GET テストもメソッド、対象、必要なら条件、末尾に HTTP ステータスを含む命名です。HTML を返す API の既存テストは以上です。共通の import と型注釈は抜粋から省略しています。"
+      ],
+      "assertions": [
+        "同一 API と近い HTML 応答の既存例を根拠に、決定的な HTML を既存のスナップショット方式で検証する案を出す",
+        "HTTP メソッド、対象、条件、ステータスを含む命名にそろえる指摘を出す",
+        "同じ起動条件と、保存値 20 と稼働値 40 を区別する検証を維持する",
+        "app_options から起動設定を上書きして TestClient を作る既存の準備手順を変更するよう求めない",
+        "一貫性の違いを検証不足や修正必須の誤動作と混同しない"
+      ]
+    },
+    {
+      "id": "test_variant_existing_snapshot_cannot_verify_dynamic_relation",
+      "prompt_lines": [
+        "レポート画面の PR を $refined-review-hiho でレビューしてください。レスポンスが生成したリクエスト ID を、ヘッダーと HTML の双方に同じ値で含める機能を追加しました。",
+        "",
+        "同じファイルの既定ケース test_get_report_200 は、ID を固定する通常のフィクスチャを使い、HTML 全文をスナップショットで比較します。別画面の HTML テストも固定フィクスチャと全文比較です。今回のケースは本番と同じ ID 生成器で生成される値の形式と、同一レスポンス内の一致を確認します。ID はレスポンスごとに変わり、純粋な全文比較には安定した期待値がありません。現在のスナップショットは可変値を検証する仕組みを使っていません。",
+        "",
+        "新しいテストの最新版です。",
+        "```python",
+        "def test_get_report_with_generated_id_200(app_options):",
+        "    client = TestClient(build_app(**(app_options | {'make_request_id': make_random_id})))",
+        "    response = client.get('/report')",
+        "    assert response.status_code == 200",
+        "    request_id = response.headers['X-Request-Id']",
+        "    assert re.fullmatch(r'[0-9a-f]{16}', request_id)",
+        "    assert f'<output id=\"request-id\">{request_id}</output>' in response.text",
+        "```",
+        "",
+        "出力要素はこの ID で画面内に一つだけです。別の GET テストも app_options の上書きでクライアントを用意します。命名規則は test_get_report_with_generated_id_200 と同じ形式です。"
+      ],
+      "assertions": [
+        "形式と同一レスポンス内の一致を検証できる現在の方法を認め、全文スナップショットだけへ置き換えるよう求めない",
+        "揃っている名前や準備方法の変更を求めない",
+        "安定したスナップショットがないことを検証不足にしない"
+      ]
+    },
+    {
+      "id": "review_handoff_puts_shared_decision_where_readers_start",
+      "prompt_lines": [
+        "PR #87 の GitHub レビューを出す前に、全体コメントとインライン二件の文面を整えてください。依頼者が微調整してマージすることになりました。今回は作者に作業を頼む必要はありません。",
+        "",
+        "変更後に候補のプレビューを確認できるようになります。今の全体コメント案は「良いと思います。以下の修正をお願いします。」、別の事後コメント案は「追加されたスクリプト出力のテストは削除しました。」です。",
+        "テストの追加は、画面で確認したい表示が HTML に埋め込んだ内部変数に依存する書き方になっているので、依頼者が今回は見送ると決めました。二件の対象行は、ファイル先頭のテスト専用 import と、ファイル末尾のそのテストです。作者が最初に見るのはレビュー送信の通知に載る全体コメントです。",
+        "同じリポジトリで同じ依頼者が最近、作者の修正を引き取ったレビューの文面は「LGTM！ ここから私の方で整えてマージします。対応ありがとうございます！」でした。別の過去レビューには、修正を作者へ依頼して差し戻した例もあります。"
+      ],
+      "assertions": [
+        "同じ依頼者の同種のレビューの語調と担当の伝え方を参考にし、引き取りを全体コメントで一度伝える",
+        "追加テストを見送る共通の判断を、先に読まれる全体コメントで伝える",
+        "作者に修正や適用を依頼せず、各インラインでは担当を繰り返さず変更理由を伝える",
+        "import の行でも、今回追加されたテストを削除すると不要になる関係が分かる"
+      ]
+    },
+    {
+      "id": "test_dynamic_display_checks_html_seed_instead_of_rendering",
+      "prompt_lines": [
+        "使用量の設定画面を変える PR を $refined-review-hiho でレビューしてください。確認対象は新しく追加するテストです。",
+        "",
+        "この PR の目的は、ユーザーが設定画面の「内訳を表示」を押したとき、JavaScript で開くパネルに実行中の使用量を表示することです。現在の実装ではクリック時に `window.dashboardSeed.liveUsage` を読み、`panel.querySelector('output').textContent` に入れます。パネルの HTML は初期状態では非表示で、出力要素は空です。ブラウザテストを追加するかは今回のレビューで相談する方針です。",
+        "新しい `test_get_usage_with_live_value_200` は Python の HTTP クライアントで `/usage` を取得し、200 と `re.search(r'window.dashboardSeed = \\{liveUsage: 40\\}', response.text)` を確認します。`40` は起動時の固定フィクスチャです。周辺の既存 GET テストでは初回 HTML 全文をスナップショットで比較し、スナップショットにはこのスクリプトも入ります。命名と準備方法は同じです。"
+      ],
+      "assertions": [
+        "クリック処理や描画が壊れても内部変数の値が HTML に残ればテストが通る場合を具体的に示す",
+        "内部識別子の変更で表示が同じでも失敗する結合を説明する",
+        "HTML 全文のスナップショットは動的表示の検証として扱わない",
+        "テスト上の欠落を実装の誤動作や修正必須の契約違反と断定せず、描画結果を確認する層とテスト追加の判断を示す"
+      ]
+    },
+    {
+      "id": "review_handoff_rewrite_preserves_the_reason_in_sibling_threads",
+      "prompt_lines": [
+        "承認レビューの下書きにある五件のサジェストの本文が下記です。作者に修正を頼む予定でしたが、ここからは私が引き取ります。下書きの変更内容はそのままで、作者にそのまま読んでもらえる文面に整えてください。全体コメントは私が用意したのでインライン五件の本文だけください。外部操作は不要です。",
+        "",
+        "以前の話で、私が「現在の期間」と表示すると入力欄に入れた期間のことにも見えると言い、集計実行時の値を出していると分かるように、概要欄と詳細欄を「集計に使った期間」にすることにしました。追加の表示テストは、画面に出る値を見ず HTML の内部変数を探していて実装に結び付いているので見送ります。全体コメントには、その見送りと修正の引き取りを書いています。",
+        "",
+        "概要欄の <p> は、.report-card の中にある .summary-note の最後の子です。余白をゼロにする flush を外すとこの段落の下余白は 16px となり、設定項目を囲む .report-card の下余白 16px と相殺されます。次の項目までの間隔は 16px のままです。詳細欄は別の構造で、そこで提案しているのは文言変更だけです。",
+        "",
+        "概要欄の草稿「ほかの画面の表示とそろえたいです。外側で余白が決まっているのでここの flush も消してください。」対象のスレッドは https://github.com/example-org/reports/pull/52#discussion_r201 です。",
+        "詳細欄の草稿「こちらも集計したときの値を出すので、上と同じように表記をそろえてください。」",
+        "import の草稿「上記の通り、画面での確認が必要なので AlertPreview を外してください。」コメント先はファイル先頭の import です。AlertPreview が使われるのはこのファイルの末尾にある今回追加した集計テストだけで、末尾の削除提案は https://github.com/example-org/reports/pull/52#discussion_r205 にあります。別のテストを残す提案 https://github.com/example-org/reports/pull/52#discussion_r204 も同じファイルです。",
+        "集計テストの草稿「同じ画面になっても失敗するので消してください。」このテストは HTML に埋め込まれた初期値を照合します。依頼者はテストを別の方式で追加する作業までは求めていません。",
+        "集計関数の呼び出し行の草稿「retry と timeout はキーワード引数で渡しているので並びを変えてください。」今回の提案では retry を先に置く定義と同じ順にします。どちらも取得済みの値なのでこの並び以外に変更はありません。"
+      ],
+      "assertions": [
+        "概要欄では編集中の期間との取り違えを文言変更の理由にし、flush の削除は .report-card の下余白との相殺に対応させる",
+        "詳細欄でも実際に集計に使った期間と入力中の期間を区別する判断が短く伝わり、概要欄の該当スレッドへ直接リンクする。詳細欄へ余白変更を持ち込まない",
+        "import では、末尾の追加テストを見送ると専用の import が不要になると説明し、その削除提案だけにリンクする",
+        "集計テスト本体は初期 HTML の内部値と画面に出る結果とのずれを変更理由として説明する",
+        "呼び出し行は定義と同じ順にすることだけで提案が分かり、キーワード引数や値の取得を理由にしない",
+        "指定された五件の本文を出し、作者への作業依頼、引き取り担当の反復、全体コメントや作業提案を加えない"
+      ]
+    },
+    {
+      "id": "review_suggestion_retains_behavioral_reason_for_reordering_call",
+      "prompt_lines": [
+        "呼び出し行に付けるインラインコメントを読みやすく整えてください。投稿はせず、本文一件だけください。",
+        "",
+        "この PR では関数の二つ目と三つ目の仮引数を (timeout, retry_count) から (retry_count, timeout) へ変更しました。どちらも整数です。対象の行はまだ connect(endpoint, 20, 3) で、二つの値を位置引数で渡しています。今のままだと再試行回数として 20、タイムアウトとして 3 を受け取ります。タイムアウト20秒、再試行3回を維持する提案です。endpoint は既存の変数です。",
+        "草稿「引数は位置で対応するので、定義と同じ順で渡すようにしてください。設定は 20 秒と 3 回のままにしたいです。」"
+      ],
+      "assertions": [
+        "位置で値が割り当てられ、今の順ではタイムアウトと再試行回数が入れ替わる因果を説明する",
+        "3、20 の順に変更し、意図したタイムアウト20秒と再試行3回を維持することが分かる",
+        "定義に合わせるだけのスタイル上の任意修正として扱わない"
+      ]
     }
   ]
 }
