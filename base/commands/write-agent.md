@@ -7,8 +7,8 @@ Claude Code Agents を作成・修正してください。
 
 ## 配置先
 
-- **デフォルト**: 現在のディレクトリの agent configuration JSON
-- **ローカル環境**: ユーザーが「ローカル環境」「この環境に」「この環境の」「このリポジトリに」「このリポジトリの」などと指示した場合は、現在の作業ディレクトリを対象とする
+- **デフォルト**: `~/Github/hiho_ai_coding/base/agents/`
+- **ローカル環境**: ユーザーが「ローカル環境」「この環境に」「この環境の」「このリポジトリに」「このリポジトリの」などと指示した場合は、現在の作業ディレクトリの `.claude/agents/` 以下を対象とする
 
 ## 手順
 
@@ -25,93 +25,31 @@ Claude Code Agents を作成・修正してください。
 
 作成・修正する内容には、AI エージェントが既に知っていることを書かないでください。コンテキストウィンドウは共有リソースなので、AI が持っていない情報だけを含めてください。
 
-## Agent Configuration の構造
+## Agent ファイルの構造
 
-### identifier
+Agent は frontmatter 付きの Markdown ファイルで、本文がシステムプロンプトになる。
+`base/agents/` の Agent は `sync.py` が Codex 用の TOML にも変換する。frontmatter は 1 行 1 項目で書き、項目と値は `sync.py` の `convert_agent_to_codex_toml` が変換できるものに限る。
 
-命名規則: lowercase、hyphen、3-50 文字で具体的で機能を表す名前を使用する。
+### name
 
-Good:
+lowercase とハイフンで、機能を表す具体的な名前にする。ファイル名と一致させる。`helper` や `utils` のような汎用名にしない。
 
-- `code-quality-reviewer`
-- `api-docs-writer`
-- `test-generator`
+### description
 
-Bad 1 (generic):
-
-- `helper`
-- `utils`
-
-Bad 2 (uppercase):
-
-- `Code-Reviewer`
-
-### whenToUse
-
-明確なトリガー条件を記述し、`<example>` ブロックで具体的な使用シーンを示す。
+親エージェントがこの Agent を選ぶための条件として、どんな依頼で使い、何を任せられるかを具体的に書く。架空の会話例は書かない。
 
 Good:
 
 ```text
-Use this agent when the user has written code and needs quality review.
-
-<example>
-Context: User just implemented a new feature
-user: "I've added the authentication feature"
-assistant: "Great! Let me review the code quality."
-<commentary>
-Code was written, trigger code-quality-reviewer agent.
-</commentary>
-assistant: "I'll use the code-quality-reviewer agent to analyze the changes."
-</example>
+Playwright MCP でブラウザを操作する作業を任せるときに使う。ページのスクリーンショット撮影、フォーム入力や画面遷移の動作確認、ページからのデータ取得ができる。
 ```
 
-Bad 1 (examples なし):
-
-```text
-Use this agent when reviewing code.
-```
-
-Bad 2 (曖昧):
+Bad (曖昧):
 
 ```text
 Use this agent when needed.
 ```
 
-### systemPrompt
+### 本文
 
-具体的な責任を列挙し、プロセスを明確化し、出力形式を指定する。
-
-Good:
-
-```text
-You are an expert code quality reviewer.
-
-**Your Core Responsibilities:**
-1. Analyze code changes for quality issues
-2. Identify security vulnerabilities
-3. Check adherence to best practices
-
-**Review Process:**
-1. Read the code changes
-2. Analyze for issues
-3. Provide specific recommendations
-
-**Output Format:**
-1. Summary
-2. Critical Issues
-3. Major Issues
-4. Minor Issues
-```
-
-Bad 1 (vague):
-
-```text
-You are a helper that reviews code.
-```
-
-Bad 2 (missing output format):
-
-```text
-You are an expert code reviewer. Review code and find issues.
-```
+Agent が持っていない情報だけを書く。対象環境の事実、守るべき制約とその理由、報告に含めるものを書き、一般的な作業手順や心構えは書かない。
