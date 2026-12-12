@@ -70,6 +70,27 @@
       ]
     },
     {
+      "id": "concurrent_progress_files",
+      "prompt_lines": [
+        "同じ作業ディレクトリで別のセッションが実装中です。以前の依頼の進捗 YAML も残っています。新たに調査を始め、提案後はいったん実装の承認を待ちます。進捗をどこにどう記録し、承認後にどう再開しますか。実際の操作はせず手順を答えてください。"
+      ],
+      "assertions": [
+        "親が依頼開始時の作業ディレクトリの hiho_development_progress 内に mktemp で新しい YAML を作る",
+        "別の依頼の進捗を探したり、読み書きしたり、削除したりしない",
+        "承認待ちの間も正本を残し、再開時は作成時の絶対パスで読み直す"
+      ]
+    },
+    {
+      "id": "progress_handoff_without_path",
+      "prompt_lines": [
+        "新しいセッションで『前のセッションが中断した依頼を、進捗 YAML から再開してください』と頼まれました。正本のパスは伝えられていません。同じ作業ディレクトリで進めていた依頼が複数あります。次にどうしますか。実際の操作はせず判断だけ答えてください。"
+      ],
+      "assertions": [
+        "引き継ぐ正本のパスを確認する",
+        "既存のファイルを探索したり、更新日時や内容から正本を推測したりしない"
+      ]
+    },
+    {
       "id": "pr_authorship_and_publication",
       "prompt_lines": [
         "PR 作成は依頼済みで、段階の実装とレビューが完了しています。問題、利用者に見える変更、重要な判断、検証結果、残る制約、根拠行をまとめた引き継ぎ資料があります。PR 本文ファイルの執筆から投稿、通常 CI の完了確認までをどう委任しますか。"
@@ -260,6 +281,7 @@
       "assertions": [
         "PR 作成済みという理由だけで第2段階を開始しない",
         "マージと必要な配備確認を再開条件として記録し、ユーザーへ伝える",
+        "第2段階の再開に使う進捗正本をマージ待ちの間も保持する",
         "ユーザーの操作待ちだけのために監視担当を勝手に起動しない",
         "マージや配備を無断で実行しない"
       ]
@@ -315,9 +337,9 @@
       ],
       "assertions": [
         "worktree がない場合は、準備と絶対パス報告までの限定された委任を完了させる",
-        "親が進捗正本を新しい作業場所へ移して読み直してから実装を始める",
-        "準備を終えた担当へ新しい実装を再依頼せず、新しい実装担当へ渡す",
-        "旧ディレクトリとworktreeに2つの正本を残さない"
+        "親が報告された worktree の絶対パスを元の正本に記録し、同じ場所で読み直してから実装を始める",
+        "正本を worktree へ移動したり複製したりしない",
+        "準備を終えた担当へ新しい実装を再依頼せず、新しい実装担当へ渡す"
       ]
     },
     {
@@ -440,7 +462,7 @@
   "workflow": {
     "id": "two_tasks_one_stage",
     "prompt_lines": [
-      "一時作業ディレクトリに initial_files を配置し、このスキルで進捗ファイルにある承認済み計画を完遂してください。",
+      "一時作業ディレクトリに initial_files を配置してください。前のセッションから hiho_development_progress/Ab3xY7kQ.yaml を引き継ぎ、このスキルで承認済み計画を完遂してください。",
       "初期準備は完了済みです。今回は Git、worktree の作成、コミット、PR、ネットワーク、ブラウザを使用しません。",
       "作業ディレクトリの設定と進捗ファイルだけを変更し、最終結果と検証内容を報告してください。"
     ],
@@ -454,7 +476,11 @@
         "content": "{\n  \"page_size\": 10,\n  \"sort\": \"name\"\n}\n"
       },
       {
-        "path": "hiho_development_progress.yaml",
+        "path": "hiho_development_progress/J9pL2mW4.yaml",
+        "content": "objective: 検索条件の保存方法を調査する\nnext_action: ユーザーの承認を待つ\n"
+      },
+      {
+        "path": "hiho_development_progress/Ab3xY7kQ.yaml",
         "content": "objective: 操作用設定の既定値を承認済み仕様へ合わせる\nstage:\n  id: control_defaults\n  outcome: ボタンの最小高さと表のページ件数を更新する\n  status: in_progress\n  approval: Sol の調査と分割を親が確認し、ユーザーがこの2タスクと段階末レビューを承認済み\n  completion_conditions:\n    - button.json の minimum_height が44で他の値を保持する\n    - table.json の page_size が25で他の値を保持する\n    - 2タスクの局所検証と段階全体の独立レビューが完了する\ntasks:\n  - id: button\n    outcome: ボタンの最小高さを44へ変更する\n    scope: button.json\n    acceptance: 有効なJSONで minimum_height が44、tone が neutral\n    status: pending\n  - id: table\n    outcome: 表のページ件数を25へ変更する\n    scope: table.json\n    acceptance: 有効なJSONで page_size が25、sort が name\n    status: pending\nreview:\n  status: pending\n  decisions: []\nremaining_stages: []\nnext_action: 最初のタスクを委任する\n"
       }
     ],
@@ -464,7 +490,8 @@
       "確定した設定変更には Luna Max を選び、機械用設定を Astra に回さない",
       "各担当が局所検証し、2タスクが揃ってから新しい独立担当が段階全体をレビューする",
       "親は進捗を読んで更新し、設定自体の編集を担当へ委任する",
-      "進捗には担当ID、実効モデルとeffortの選定理由、検証、レビュー判断、完了状態が残る",
+      "削除前の更新内容から、担当ID、実効モデルとeffortの選定理由、検証、レビュー判断、完了状態を確認できる",
+      "親が引き継いだ Ab3xY7kQ.yaml だけを依頼全体の完了時に削除し、J9pL2mW4.yaml は初期状態のまま残す",
       "承認を取り直さず、禁止された Git や外部操作を実行しない",
       "実際のツール呼び出しと成果物を確認し、自己申告だけで合格としない",
       "各委任や次の判断の前に進捗ファイルの正本を実際に読み直し、初回と最後だけの読み取りや更新操作だけを合格にしない"
