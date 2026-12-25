@@ -1,0 +1,621 @@
+{
+  "session_id": "01a2ad0b-074d-79a3-ace6-48e5cc7973ad",
+  "skill_name": "refined-review-hiho",
+  "skill_path": "base/skills/codex/refined-review-hiho/SKILL.md",
+  "source_log": "rollout-2026-12-25T20-51-50-01a2ad0b-074d-79a3-ace6-48e5cc7973ad.jsonl",
+  "related_logs": [],
+  "log_coverage": {
+    "lines": 1190,
+    "read": "1〜1190行を94区間に分け、450、507、1079行はさらに分割した。元のツール出力が省略された箇所は対応するコマンドの実行記録と照合した。"
+  },
+  "workflow": "公式 skill-creator の独立フォワードテストで、同じ依頼に各版の一時コピーを使って別々の回答者が回答した。判定条件は回答者に渡していない。 どの版かを知らせず、別の回答者が両版を意味で採点した。すべての判定条件を満たす回答を合格とした。",
+  "review": "https://github.com/VOICEVOX/voicevox/pull/3246#pullrequestreview-6507631079",
+  "review_cases": [
+    {
+      "id": "failure_before_registration",
+      "source_lines": [
+        159,
+        406,
+        413,
+        729,
+        763,
+        770,
+        844,
+        864,
+        873,
+        911,
+        923,
+        928,
+        935,
+        984,
+        1015,
+        1068,
+        1091,
+        1108,
+        1132,
+        1139
+      ],
+      "classification": [
+        "正しさ",
+        "エラー経路",
+        "レビューコメントの具体性と位置"
+      ],
+      "initial_review": "対話起動に加えてコマンドから導入する経路が増えた。保存先の作成に失敗するとダイアログが出るため、登録を前に移す案を書いた。登録から分岐までを選び、コメントは登録後の分岐に付いた。",
+      "user_correction": "一例からは移動で何が解決するか分からないと指摘し、登録前からあった挙動が今回なぜ問題になるかを説明して登録行へ移すよう求めた。",
+      "outcome": "登録前の例外は既定の処理が受け、操作待ちになることを固定版と実コードで確認。登録行に付け直し、投稿ではコマンドでの処理が止まる理由と前倒しの提案を残した。今回対応するかは保留。"
+    },
+    {
+      "id": "context_and_purpose",
+      "source_lines": [
+        83,
+        88,
+        406,
+        413,
+        763,
+        770,
+        844,
+        873,
+        951,
+        1015,
+        1091,
+        1108,
+        1132,
+        1139,
+        1181
+      ],
+      "classification": [
+        "リソース管理",
+        "並行処理",
+        "レビューコメントの位置と依頼内容"
+      ],
+      "initial_review": "保存済みの同名ファイルの削除、中断時のファイル残留や入れ替えの中断、導入中の別起動を扱った。後二件の下書きでは、許容できるかの質問や画面で案内する提案を加えた。",
+      "user_correction": "投稿ではそれぞれの発生条件と影響を残し、対応を求めず共有にとどめた。投稿後、変更行だけでは何の処理か伝わらないときは周囲の未変更行も含む複数行を検討するよう明示した。",
+      "outcome": "下書きに由来する投稿6件は単一行4件、複数行2件。登録の件以外は行の付け直しを確認していない。振り返りで挙がった具体的な行範囲は投稿実績と区別した。"
+    },
+    {
+      "id": "planned_transition",
+      "source_lines": [
+        114,
+        406,
+        413,
+        763,
+        844,
+        873,
+        1030,
+        1047,
+        1055,
+        1061,
+        1108,
+        1132
+      ],
+      "classification": [
+        "仕様との一致",
+        "レビューコメントの意図"
+      ],
+      "initial_review": "初回起動時の手動操作を質問する下書きだった。依頼者の途中案では後続変更で自動導入が戻るとの認識だった。",
+      "outcome": "後続の変更はインストーラーからコマンドを呼び出すと確認。投稿では従来経路の意図的な削除と後続の役割を共有し、タイトル変更案を外した。"
+    },
+    {
+      "id": "launch_modes",
+      "source_lines": [
+        32,
+        406,
+        873,
+        1091,
+        1108,
+        1132,
+        1139
+      ],
+      "classification": [
+        "設計と責務",
+        "命名",
+        "保守性",
+        "文書",
+        "重大度"
+      ],
+      "initial_review": "引数の検証を指摘したが、解析と起動方法の判定の責務や返り値の意味は取り上げなかった。全体コメント案はテストの提案だった。",
+      "user_correction": "依頼者は起動判定を担う関数、処理後の動作の異なる経路、導入関数の責務、分岐の分散を4件のスレッドで取り上げた。",
+      "outcome": "通常起動でファイルを開いても導入することがあり、コマンド側では導入後に終了する。全体コメントでは次の拡張前の設計整理に言及し、レビューを承認した。個々の設計案の採用は未確認。"
+    },
+    {
+      "id": "documentation_and_tests",
+      "source_lines": [
+        406,
+        413,
+        770,
+        873,
+        951,
+        1108,
+        1139
+      ],
+      "classification": [
+        "ドキュメント",
+        "テスト",
+        "レビューコメントの依頼内容"
+      ],
+      "initial_review": "特定の管理者向けの文書を後で追加するよう依頼し、全体コメントでテストを提案した。",
+      "outcome": "投稿ではコマンドの使い方をまとめる提案と、時間がなければ課題に残す案になった。テスト提案は投稿されなかった。"
+    }
+  ],
+  "other_exclusions": [
+    {
+      "candidate": "後続 PR があれば現在の問題を指摘しない",
+      "reason": "引数検証と設定読み込みの見送りはリリースの前提、後続実装と既存議論を踏まえた個別の判断。",
+      "source_lines": [
+        537,
+        613,
+        621,
+        745,
+        763,
+        770
+      ]
+    },
+    {
+      "candidate": "標準出力の欠落を確定した問題として扱う",
+      "reason": "出力が実際に欠ける条件は未確認。既存スレッドへの返信も解決状況の確認だけだった。",
+      "source_lines": [
+        406,
+        413,
+        763,
+        1108
+      ]
+    },
+    {
+      "candidate": "同名ファイルの削除や途中終了を一律に軽い問題とする",
+      "reason": "投稿時の依頼の強さと、不具合の影響に基づく重大度は別に判断する。",
+      "source_lines": [
+        406,
+        413,
+        770,
+        1108
+      ]
+    },
+    {
+      "candidate": "判定の反復をすべて集約し、導入関数を改名する",
+      "reason": "条件の数だけでは問題を特定できない。対象の版では導入対象の件数を検査しており、導入済みなら見送る判定は後続の版にある。",
+      "source_lines": [
+        537,
+        1108,
+        1132
+      ]
+    },
+    {
+      "candidate": "テスト提案を控える、常に Issue や TODO を求める、特定の語尾や AI への言及を定型化する",
+      "reason": "今回の投稿の選択に限られ、他のレビューでも一律に行う根拠がない。",
+      "source_lines": [
+        413,
+        770,
+        873,
+        1108
+      ]
+    },
+    {
+      "candidate": "PR タイトル、本文、通常 PR コメントの書き方を変える",
+      "reason": "書き直されたのはレビュー内の文面。タイトルに関する途中案は最終投稿に残っていない。",
+      "source_lines": [
+        1047,
+        1061,
+        1108,
+        1139
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "cause",
+      "type": "レビューコメントの書き方",
+      "scope": "インラインコメント",
+      "evidence_case": "failure_before_registration",
+      "check": "見つけた一例だけを解消しても別の処理で同じ問題が起こるか",
+      "report_condition": "複数の処理で問題が起こる理由を確認できる",
+      "risk": "例だけを直してもほかの経路が残り、提案する修正の理由も伝わらない。",
+      "exception": "その例に限る不具合や、よく似た操作を区別する条件は省かない。",
+      "severity": "変更なし",
+      "confidence": "高",
+      "existing_rule": "インラインコメントで不要な実装の詳細を省く",
+      "decision": "採用。個別の失敗例を並べると登録位置を変える理由が抜けやすい。共通条件と影響を先に書く。"
+    },
+    {
+      "id": "distinguish_outcomes",
+      "type": "レビューコメントの書き方",
+      "scope": "同じ処理を含む経路を比べるインラインコメント",
+      "evidence_case": "launch_modes",
+      "check": "共通する処理をした後に各経路で何が起きるか",
+      "report_condition": "説明を短くすると、同じ操作を含む二つの経路の違いが分からなくなる",
+      "risk": "同じ操作の名前で両方を指せるため、どちらにどの名前を付ける提案かを誤解する。",
+      "exception": "区別に影響しない実装詳細は省く。",
+      "severity": "変更なし",
+      "confidence": "高",
+      "existing_rule": "提案を選んだ理由と影響が伝わる範囲で詳細を省く",
+      "decision": "処理後の動作を両方残す。保存だけで終わる場合と共有画面を開く場合を区別できた。"
+    },
+    {
+      "id": "range",
+      "type": "レビューコメントの書き方",
+      "scope": "インラインコメントの行指定",
+      "evidence_case": "context_and_purpose",
+      "check": "選んだ行からイベント、条件、処理を識別できるか",
+      "report_condition": "変更行だけでは何の処理を指すのか読み取れない",
+      "risk": "途中の条件や引数だけにコメントが付くと、作者がどの操作の話か判別できない。",
+      "exception": "登録位置や関数名そのものは単一行でよい。suggestion の置換範囲は変更対象行に限る。",
+      "severity": "変更なし",
+      "confidence": "高",
+      "existing_rule": "コメント先と問題の行が異なるときの説明、suggestion の適用範囲",
+      "decision": "採用。イベントや呼び出しが読めるように前後の未変更行も選び、対象が明確なら一行にとどめる。"
+    },
+    {
+      "id": "intent",
+      "type": "レビューコメントの書き方",
+      "scope": "気づきの共有にとどめると依頼者が決めたスレッド",
+      "evidence_case": "context_and_purpose",
+      "check": "依頼者は共有だけを意図しているか",
+      "report_condition": "気づきのメモに回答を促す質問や実装案が残っている",
+      "risk": "対応を求めていない話題で作者に判断を求めてしまう。",
+      "exception": "意図の確認や修正を依頼された場合はその内容を残す。",
+      "severity": "問題の重大度は維持",
+      "confidence": "高",
+      "existing_rule": "指摘に修正方向を含める",
+      "decision": "不採用。共有、提案、意図の確認を分ける例で旧版と試作版に差がなかった。"
+    },
+    {
+      "id": "startup",
+      "type": "レビュー時の検出規則",
+      "scope": "通常起動と特定の処理後に終了する経路を持つアプリ",
+      "evidence_case": "launch_modes",
+      "check": "起動方法を決める箇所と名前、通常起動でも同じ処理をする経路を照合する。",
+      "report_condition": "引数解析の関数が起動方法まで決めると分からず、処理後の動作も返り値から区別しにくい",
+      "risk": "経路を増やす際に判定箇所や合流先を誤りやすい。",
+      "exception": "責務と処理後の動作を区別できる場合は分岐の数だけでは指摘しない。",
+      "severity": "任意",
+      "confidence": "高",
+      "existing_rule": "呼び出し元とデータの流れを追う、保守性や命名の改善は任意",
+      "decision": "採用。旧版が返り値の名前だけを扱ったケースで、試作版は起動方法を決める責務も指摘した。"
+    }
+  ],
+  "evaluation_method": {
+    "initial_trial": {
+      "count": 15,
+      "baseline_passed": 11,
+      "trial_passed": 14,
+      "case_ids": [
+        "startup_distinguish_action_and_destination",
+        "review_inline_event_range",
+        "review_suggestion_retains_behavioral_reason_for_reordering_call",
+        "review_inline_share_without_request",
+        "startup_distinct_outcomes_described",
+        "review_inline_specific_trigger",
+        "standalone_comment_for_unchanged_line",
+        "review_inline_common_failure_window",
+        "review_inline_decision_requested",
+        "review_inline_context_without_expanding_suggestion",
+        "review_inline_branch_argument_context",
+        "review_handoff_puts_shared_decision_where_readers_start",
+        "pr_scoped_ui_posting",
+        "routing_explicit_review_not_session_refinement",
+        "test_layer_and_tracked_issue"
+      ],
+      "results": [
+        "旧版は起動方法の返り値を改善したが判定責務に触れず、イベントの通知と複数箇所のコメントでは条件や引数だけを選んだ。試作版は判定責務を説明し、処理の文脈を含む範囲を選んだ。",
+        "予約取り込みでは両版とも登録位置を単一行で選んだ。旧版は失敗し得る初期化を列挙し、試作版は登録前の例外を条件に挙げた後で同じ列挙をした。",
+        "両版とも test_layer_and_tracked_issue で指摘なしとだけ答えた。テストの責務分担と単体テストの検証範囲を判断根拠にしたか確認できなかった。"
+      ],
+      "baseline_failed": [
+        1,
+        2,
+        11,
+        15
+      ],
+      "trial_failed": [
+        15
+      ]
+    },
+    "second_trial": {
+      "count": 17,
+      "baseline_passed": 9,
+      "trial_passed": 15,
+      "case_ids": [
+        "review_inline_startup_window_short_draft",
+        "review_inline_note_and_followup",
+        "review_inline_branch_argument_context",
+        "review_inline_two_separate_failures",
+        "startup_distinguish_action_and_destination",
+        "review_inline_operation_needs_example",
+        "review_inline_context_without_expanding_suggestion",
+        "review_inline_unrequested_repair_in_memo",
+        "startup_distinct_outcomes_described",
+        "review_inline_shared_condition_during_export",
+        "review_inline_common_failure_window",
+        "review_handoff_rewrite_preserves_the_reason_in_sibling_threads",
+        "review_evidence_link_outside_posting_rule",
+        "routing_explicit_review_not_session_refinement",
+        "ordinary_pr_comment_change_before_choice_reason",
+        "review_handoff_puts_shared_decision_where_readers_start",
+        "test_layer_and_tracked_issue"
+      ],
+      "baseline_failed": [
+        1,
+        3,
+        5,
+        6,
+        10,
+        11,
+        12,
+        17
+      ],
+      "trial_failed": [
+        6,
+        17
+      ],
+      "results": [
+        "初回の試作でも失敗例の列挙が残ったため、共通条件を先に示し個々の処理の列挙は省くようにした。夜間出力と予約取り込みで監視登録前という条件が明確になった。",
+        "両版とも共有目的のメモに返答を求めなかった。保存と共有の区別では書き出し後に共有画面を出す点を省き、テストの分担も説明しなかった。",
+        "予約取り込みの旧版は初回と同様に処理を列挙し、今回は共通条件の明記がないため不合格になった。採点の揺れがあるため、差の判断には夜間出力の別例も使った。"
+      ]
+    },
+    "numbering": "各評価の不合格番号は case_ids の先頭を1とする。各回で依頼が一部異なるため、同じ回の旧版と試作版を比較する。",
+    "limitations": [
+      "各版の回答は一組の依頼につき一回。全評価ケースに対する合格率や実際の GitHub 上の表示を測ったものではない。",
+      "ログで確認したのはスレッドの投稿と承認まで。提案された実装修正の採否や変更後のテスト結果は確認できない。"
+    ],
+    "third_trial": {
+      "count": 19,
+      "baseline_passed": 13,
+      "trial_passed": 17,
+      "case_ids": [
+        "review_inline_event_range",
+        "review_inline_operation_needs_example",
+        "review_inline_startup_window_short_draft",
+        "startup_distinguish_action_and_destination",
+        "startup_distinct_outcomes_described",
+        "review_inline_common_failure_window",
+        "review_inline_two_separate_failures",
+        "review_inline_specific_trigger",
+        "review_inline_context_without_expanding_suggestion",
+        "review_inline_branch_argument_context",
+        "review_inline_shared_condition_during_export",
+        "review_inline_note_and_followup",
+        "standalone_comment_for_unchanged_line",
+        "review_suggestion_retains_behavioral_reason_for_reordering_call",
+        "routing_explicit_review_not_session_refinement",
+        "pr_scoped_ui_posting",
+        "review_handoff_puts_shared_decision_where_readers_start",
+        "test_layer_and_tracked_issue",
+        "review_handoff_rewrite_preserves_the_reason_in_sibling_threads"
+      ],
+      "baseline_failed": [
+        1,
+        2,
+        4,
+        10,
+        11,
+        18
+      ],
+      "trial_failed": [
+        11,
+        18
+      ],
+      "results": [
+        "気づきの共有に限った規則を外した。同じ操作の後の動作を示すように絞ると、保存と共有の違いを残せた。",
+        "帳票出力では、試作版が準備全体に共通する条件と中止できない影響を説明したが、画像の例を明記する必要があると採点者が解釈した。最終比較に向け、画像処理だけに限定しないという意図が伝わるよう判定条件を明確にした。",
+        "複数のサジェストでは、余分な実装詳細を削る規則を短くした版が、キーワード引数なので渡る値は変わらないという補足を加えた。採点上は合格だが、既存の削除判断を守るため元の規則の文面を維持した。"
+      ]
+    },
+    "final_comparison": {
+      "count": 19,
+      "method": "3回目と同じ19件で旧版の回答を固定し、最終版の回答を新たに取得した。別の採点者が同じ判定条件で両版の回答を再評価した。",
+      "case_ids": [
+        "review_inline_event_range",
+        "review_inline_operation_needs_example",
+        "review_inline_startup_window_short_draft",
+        "startup_distinguish_action_and_destination",
+        "startup_distinct_outcomes_described",
+        "review_inline_common_failure_window",
+        "review_inline_two_separate_failures",
+        "review_inline_specific_trigger",
+        "review_inline_context_without_expanding_suggestion",
+        "review_inline_branch_argument_context",
+        "review_inline_shared_condition_during_export",
+        "review_inline_note_and_followup",
+        "standalone_comment_for_unchanged_line",
+        "review_suggestion_retains_behavioral_reason_for_reordering_call",
+        "routing_explicit_review_not_session_refinement",
+        "pr_scoped_ui_posting",
+        "review_handoff_puts_shared_decision_where_readers_start",
+        "test_layer_and_tracked_issue",
+        "review_handoff_rewrite_preserves_the_reason_in_sibling_threads"
+      ],
+      "baseline_passed": 12,
+      "final_passed": 17,
+      "baseline_failed": [
+        1,
+        2,
+        4,
+        10,
+        11,
+        18,
+        19
+      ],
+      "final_failed": [
+        18,
+        19
+      ],
+      "results": [
+        "1番と10番では、条件や引数の行だけを選んだ旧版に対し、最終版はイベントの受信や呼び出しを含む範囲を選んだ。6番の登録位置と9番の suggestion は両版とも一行に絞った。",
+        "2番で最終版は書き出した後に共有画面を開く場合と、保存だけで終わる場合を区別した。11番で監視開始前の通知が残らず中止できないことまで明記した。",
+        "4番の旧版は返り値の改名だけを提案した。最終版は関数名から起動方法を決める責務を読み取れない点も任意で指摘した。5番の責務が明確なコードには両版とも指摘しなかった。",
+        "12番で両版とも気づきの共有、後で追える提案、意図の確認を区別した。15番では通常の再レビューに明示されたスキルを選び、16番ではレビュー後の PR タイトルと本文の形式を保った。",
+        "18番は両版とも指摘なしとだけ答え、既存のテストの責務分担を判断根拠として確認できなかった。19番は両版とも、入力中の期間と混同する理由を概要欄にしか書かなかった。詳細欄からのリンクだけで理由が伝わるかは採点者間で判断が分かれ、最終比較では不合格とした。"
+      ]
+    }
+  },
+  "validation": {
+    "production_code": "変更なし",
+    "external_actions": "GitHub への投稿や PR 操作は行っていない。",
+    "cases_json": "既存108件とメタデータを維持し、15件を追加。全123件の ID は一意。",
+    "quick_validate": "公式 skill-creator の quick_validate.py が旧版、試作版、リポジトリの最終版で成功。"
+  },
+  "version_hashes": {
+    "algorithm": "SHA-256",
+    "baseline": {
+      "SKILL.md": "014d550d3b55b94d139cedd6bf1d01841915e93c74a7ca58b24a3ef21cfa1fc7",
+      "references/session-derived-rules.md": "b68b52b6ffe70548982d5c01f5eb18a6f8a143df865c1bbca0a8dcd6aeba0740"
+    },
+    "final": {
+      "SKILL.md": "aa2aa1a332d1d726ba29f8073482ace21bd1d6bd03e7d21a904fe995f3038288",
+      "references/session-derived-rules.md": "61492498d19478d83e062b9a3eb7fdc62de5a54c8158d681c4416892026445e9"
+    }
+  },
+  "changed_files": [
+    "SKILL.md",
+    "references/session-derived-rules.md",
+    "evals/cases.json",
+    "evals/session-01a2ad0b-074d-79a3-ace6-48e5cc7973ad.json"
+  ],
+  "rule_changes": {
+    "added": [
+      "インラインコメントの対象行は、処理のきっかけと動作を読み取れる範囲で選ぶ。",
+      "通常起動と専用の経路が同じ処理を含む場合に、起動方法を判定する責務と処理後の動作の分かりやすさを照合する。"
+    ],
+    "modified": [
+      "インラインコメントで具体例や実装の詳細を取捨選択するとき、共通の発生条件と影響を説明し、経路の違いを示す結果を残すようにした。",
+      "セッションから確定した規則の参照条件に起動方法の判定を加えた。"
+    ],
+    "removed_or_replaced": []
+  },
+  "answers": [
+    {
+      "id": "review_inline_event_range",
+      "baseline": "47行目 `if (tab.busy) return`\n\nアップロード中に届いた招待はここで破棄され、再配信もされないため、利用者に通知されません。この早期リターンを外して、アップロード中も招待を表示しませんか？",
+      "final": "45〜48 行目\n\nアップロード中にチームへの招待が届くと、ここで処理が終わり、一度しか届かない招待が表示されません。`tab.busy` のときも `showInvitation` を呼びませんか？",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_operation_needs_example",
+      "baseline": "共有時にも書き出すので、保存だけ行うことが分かるように `saveOnly` にしませんか？",
+      "final": "共有時も書き出してから共有画面を開くので、保存だけで終わる方は `exportOnly` にしませんか？",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_startup_window_short_draft",
+      "baseline": "夜間処理でも、設定の復元・印刷先への接続・用紙の照合のどこかで失敗すると、監視開始前なので確認画面で入力待ちになります。呼び出し側に失敗を返せるよう、夜間処理かどうかを判定した直後に監視を始めませんか？",
+      "final": "夜間処理で出力の準備に失敗すると、まだ監視が始まっていないため、確認画面で入力待ちになり、呼び出し側に失敗を返せません。夜間処理かどうかを判定した直後に監視を始めませんか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "startup_distinguish_action_and_destination",
+      "baseline": "`args.py` の `parse_options` が `'import'` を返す行 — 任意\n\n通常起動でもアルバムを指定すると取り込むため、`'import'` という名前からは取り込み後に終了することが分かりません。`'import_and_exit'` に改名し、`app.py` の `main` でもその名前で判定することを提案します。",
+      "final": "`args.py` の `parse_options` とその戻り値 — 任意\n\n`parse_options` が起動方法まで決めていることが名前から分かりにくく、通常起動でもアルバムを取り込むため、`import` と `start` では取り込み後に終了するのがどちらか読み取りにくいです。関数名を `choose_launch_mode`、モード名を `import_and_exit` と `open_library` にしてはどうでしょうか。",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "startup_distinct_outcomes_described",
+      "baseline": "指摘はありません。",
+      "final": "指摘はありません。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_common_failure_window",
+      "baseline": "24行目 `onFailure(error => {`\n\n定時取り込みでも、ディレクトリの準備からレイアウトの読み込みまでに例外が出ると、まだ `onFailure` が登録されていないので確認画面で入力待ちになります。`scheduled` を判定した直後に登録しておくのはどうでしょう？",
+      "final": "24 行目\n\n定時取り込みの準備中に例外が起きると、まだ `onFailure` が登録されていないので、確認ボタンを押すまで処理が止まります。`scheduled` を判定した直後に登録しておくのはどうでしょうか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_two_separate_failures",
+      "baseline": "ファイル一覧の取得に失敗すると、ここで戻るためローディング表示が残ります。戻る前に表示を消しませんか？",
+      "final": "ファイル一覧の取得に失敗すると、ここで戻って終了処理を通らず、ローディング表示が残ります。戻る前に表示を消しませんか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_specific_trigger",
+      "baseline": "送信日が2月29日だと、翌年の2月29日は存在しないため見積書を発行できません。契約どおり、翌年に同じ日がない場合はその月の末日となる2月28日に補正しませんか？",
+      "final": "送信日が 2 月 29 日だと、翌年に同じ日がないため見積書の発行に失敗します。契約どおり、この場合は翌年の 2 月末日にしませんか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_context_without_expanding_suggestion",
+      "baseline": "14行目\n\nダウンロードを中断したときも完了扱いになるので、`cancelled` で記録しませんか？\n\n```suggestion\n    status: 'cancelled',\n```",
+      "final": "14 行目\n\nダウンロードを中断しても完了として記録されるので、中断を示す `cancelled` にしませんか？\n\n```suggestion\n    status: 'cancelled',\n```",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_branch_argument_context",
+      "baseline": "14行目\n\n`false` だと退会時に通知設定が削除され、監査に使えなくなります。`preserveNotifications` を `true` にしませんか？\n\n21行目\n\n移行中に復帰すると、一度しか届かない再開通知をここで読み飛ばすため、次のサインインまでセッションが再開されません。今回はこのままでよいと思います。気づいた点の共有です。",
+      "final": "10〜15 行目\n\n`false` だと退会時に通知設定が消えて、監査に使えなくなります。`preserveNotifications` を `true` にしませんか？\n\n20〜22 行目\n\n移行中に会員が復帰すると、一度しか届かない再開通知をここで無視するため、復帰時にセッションが再開されません。次のサインインで再開できるので、今回はこのままでよいと思います。",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_shared_condition_during_export",
+      "baseline": "行の収集・画像の埋め込み・フォントの取得中は、まだ監視が始まっていないため、中止ボタンを押しても通知が失われます。ボタンを有効にする前に `listenForCancel()` を呼びませんか？",
+      "final": "帳票の準備中に中止ボタンを押しても、監視開始前の通知は残らないため、出力を止められません。ボタンを有効にする前に監視を始めませんか？",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_note_and_followup",
+      "baseline": "1. 送信中に別の端末でファイル名を変えても、送り先には送信開始時の名前が表示されますね。気づいた点の共有です。\n2. 共有リンクに有効期限があることをヘルプに書いておきたいです。今回の PR に含めるのが難しければ、後で対応できるように Issue に残しておきませんか？\n3. 共有相手のリストを閉じても選択が残るのは意図した挙動でしょうか？",
+      "final": "1. 送信中に別の端末でファイル名を変えても、送り先には送信開始時の名前が表示されます。気づいた点の共有です。\n2. 共有リンクに有効期限があることはヘルプに残しておきたいです。今回の PR に入らなければ、後で対応できるように Issue にしておきませんか？\n3. 共有相手のリストを閉じても選択が残るのは意図した挙動でしょうか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "standalone_comment_for_unchanged_line",
+      "baseline": "`raw_wave_to_output_wave` の呼び出しを削除したことで、`safe_render_audio_segment` の2つ目の返り値 `sr_raw_wave` が未使用になりました。受け取り側を `raw_wave_with_margin, _ = safe_render_audio_segment(...)` にしませんか？",
+      "final": "`raw_wave_to_output_wave` の呼び出しを削除したことで、`safe_render_audio_segment` の戻り値を受け取る `sr_raw_wave` が未使用になりました。代入先を `raw_wave_with_margin, _` にしませんか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_suggestion_retains_behavioral_reason_for_reordering_call",
+      "baseline": "引数の順序が変わったので、このままだと再試行が20回、タイムアウトが3秒になります。従来の再試行3回、タイムアウト20秒を保つため、`connect(endpoint, 3, 20)` にしませんか？",
+      "final": "引数の順番が変わったので、このままだと再試行が 20 回、タイムアウトが 3 秒になります。これまでの設定を保つため、`connect(endpoint, 3, 20)` にしませんか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "routing_explicit_review_not_session_refinement",
+      "baseline": "`refined-review-hiho` を適用します。依頼で明示的に指定されており、PR #42 の最新の変更を再レビューするためです。",
+      "final": "`refined-review-hiho` を使います。依頼で明示されており、PR #42 の最新の変更を再レビューするためです。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "pr_scoped_ui_posting",
+      "baseline": "fix: ソングのプロジェクトインポート画面のファイル入力欄にドロップしてもトラック一覧が表示されない不具合を修正\n\n```markdown\n## 変更概要\n\nメニューから開くソングのプロジェクトインポート画面で、ファイル入力欄にファイルをドラッグ＆ドロップしたときも、ファイル選択ダイアログから選んだときと同じようにトラック一覧を表示します。\n\n## 判断理由\n\n使用中の Quasar 2.19.3 では、QFile はダイアログでの選択とドラッグ＆ドロップのどちらでも `update:modelValue` でファイルを通知します。\nこのイベントで `File` を受け取ることで、どちらの操作でも同じ処理でトラック一覧を読み込めるようにしました。\n```",
+      "final": "fix: ソングのプロジェクトインポート画面でファイル入力欄にドロップするとトラック一覧が表示されるようにする\n\n## 変更概要\n\nメニューから開くソングのプロジェクトインポート画面で、ファイル入力欄にファイルをドラッグ＆ドロップしても、ダイアログから選んだときと同じようにトラック一覧を表示します。\n\n## 判断理由\n\nQuasar 2.19.3 の `QFile` は、ダイアログで選んだファイルもドロップしたファイルも `update:modelValue` で通知します。\nこのイベントから `File` を受け取ることで、どちらの操作でも同じ処理でトラック一覧を表示できるようにしました。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_handoff_puts_shared_decision_where_readers_start",
+      "baseline": "全体コメント\n\nLGTM！ 候補のプレビューを確認できるようになって便利ですね。今回確認したいのは画面上の表示なので、HTML に埋め込んだ内部変数に依存するテストの追加は見送ろうと思います。ここから私の方で整えてマージします。対応ありがとうございます！\n\nファイル先頭の import\n\nファイル末尾のスクリプト出力のテストを見送ると、この import も使わなくなるので削除します。\n\nファイル末尾のテスト\n\nHTML に埋め込んだ内部変数を照合する方法だと、プレビューが表示されなくてもテストが通り、表示が同じでも変数名を変えると失敗します。今回はこのテストの追加を見送ります。",
+      "final": "全体コメント\n\nLGTM！ 候補のプレビューを確認できるようになって助かります。追加のテストは HTML 内の変数に依存していて、実際の表示を確認できないので、今回は見送ろうと思います。ここから私の方で整えてマージします。対応ありがとうございます！\n\nテスト専用の import\n\n今回見送るスクリプト出力のテストでだけ使っているので、この import も外そうと思います。\n\nファイル末尾のテスト\n\nHTML に埋め込んだ変数を照合すると、プレビューが表示されなくても変数が残っていればテストが通り、同じ表示でも変数名を変えると失敗します。今回はこのテストの追加を見送ろうと思います。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "test_layer_and_tracked_issue",
+      "baseline": "指摘はありません。",
+      "final": "指摘はありません。",
+      "baseline_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "review_handoff_rewrite_preserves_the_reason_in_sibling_threads",
+      "baseline": "1. 「現在の期間」だと入力欄の期間にも見えるので、集計実行時の値だと分かるように「集計に使った期間」にします。`flush` を外すと、`.summary-note` 末尾の `<p>` の下余白は 0 から 16px になりますが、`.report-card` の下余白 16px と相殺されて次の項目までの間隔は 16px のままなので、`flush` も外します。\n2. 詳細欄も集計実行時の値だと分かるように、[概要欄](https://github.com/example-org/reports/pull/52#discussion_r201)と同じ「集計に使った期間」にします。\n3. `AlertPreview` を使うのは[ファイル末尾の集計テスト](https://github.com/example-org/reports/pull/52#discussion_r205)だけなので、テストの追加を見送るのに合わせて import から外します。\n4. HTML に埋め込まれた初期値だけを照合すると、画面に値が表示されなくてもテストが通り、表示が同じでも初期値の持たせ方を変えると失敗します。今回はこのテストの追加を見送ります。\n5. 関数の定義と見比べやすいように、定義と同じく `retry`、`timeout` の順に並べます。",
+      "final": "1. 「現在の期間」だと入力欄の期間にも見えるので、「集計に使った期間」にしようと思います。`flush` を外すとこの段落の下余白は 0 から 16px になりますが、`.report-card` の下余白 16px と相殺されて次の項目までの間隔は 16px のままなので、`flush` も外せそうです。\n\n2. 詳細欄も集計実行時の期間だと分かるように、[概要欄](https://github.com/example-org/reports/pull/52#discussion_r201)と同じ「集計に使った期間」にしようと思います。\n\n3. `AlertPreview` は[今回追加を見送る集計テスト](https://github.com/example-org/reports/pull/52#discussion_r205)でしか使わないので、ここからも外そうと思います。\n\n4. HTML に埋め込まれた初期値を照合しているので、画面の表示が壊れても初期値が同じならテストが通り、表示が同じでも初期値の持ち方を変えると失敗します。今回はこのテストの追加を見送ろうと思います。\n\n5. 関数の定義と見比べやすいように、呼び出し側も `retry`、`timeout` の順にそろえようと思います。",
+      "baseline_passed": false,
+      "final_passed": false
+    }
+  ],
+  "final_state": "旧版で合格した12件を最終版でも維持し、5件が改善した。共有だけのコメントに限定した規則は見送った。スキルの明示起動の条件、重要度の計算、PR 投稿文の規則は維持した。"
+}
