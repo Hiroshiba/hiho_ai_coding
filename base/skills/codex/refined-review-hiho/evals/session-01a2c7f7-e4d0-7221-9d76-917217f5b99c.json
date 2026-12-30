@@ -1,0 +1,524 @@
+{
+  "session_id": "01a2c7f7-e4d0-7221-9d76-917217f5b99c",
+  "skill_name": "refined-review-hiho",
+  "skill_path": "base/skills/codex/refined-review-hiho/SKILL.md",
+  "source_log": "rollout-2026-12-31T02-20-41-01a2c7f7-e4d0-7221-9d76-917217f5b99c.jsonl",
+  "related_logs": [],
+  "log_coverage": {
+    "lines": 915,
+    "read": "1〜915行の全5,363,963バイトを連続する228区間に分けた。長い60行はさらに分割し、計342回の読み取りを行った。行数とバイト数が原本と一致した。227行目で省略されたビルドログの一部は226行目のコマンド実行記録で確認した。"
+  },
+  "workflow": "公式 skill-creator に従い、評価条件を伏せた同一の依頼を独立したエージェントに渡した。各版で SKILL.md と参照ファイルを一時ディレクトリに用意し、回答を意味で比較した。 両版の回答を別のエージェントが版の対応を知らずに読み、全条件を満たした場合だけ合格とした。比較ごとに新しい回答を取得した。",
+  "review": "https://github.com/VOICEVOX/onnxruntime-builder/pull/131#pullrequestreview-6564549486",
+  "review_cases": [
+    {
+      "id": "target_conventions",
+      "source_lines": [
+        91,
+        210,
+        218,
+        440,
+        520,
+        527,
+        539,
+        546,
+        556,
+        564,
+        577,
+        584,
+        899
+      ],
+      "classification": [
+        "正しさ",
+        "テスト",
+        "一貫性",
+        "重大度"
+      ],
+      "initial_review": "新しいビルド対象でのキャッシュ再利用を修正推奨とし、パッチの個別適用と読み込みテストの追加も勧めた。",
+      "user_correction": "他の対象でも同じ条件かを確認するよう求めた。キャッシュは範囲外とする案を示し、一般的な線引きは保留した。",
+      "outcome": "キャッシュを使わない配布経路、既存の一括適用、動作テストを行わない運用を確認し、いずれも投稿から外した。現在の固定版でのビルド成功と、別の更新先でパッチの修正が必要なことを区別した。"
+    },
+    {
+      "id": "packaging",
+      "source_lines": [
+        58,
+        91,
+        301,
+        439,
+        520,
+        556,
+        584,
+        599,
+        612,
+        619,
+        640,
+        721,
+        728,
+        762,
+        763,
+        780,
+        796,
+        875,
+        899
+      ],
+      "classification": [
+        "設計",
+        "保守性",
+        "一貫性",
+        "レビューコメントの具体性"
+      ],
+      "initial_review": "他の配布物が省く開発用ヘッダーの混入を指摘したが、専用ステップでの同梱処理の重複を見落とした。",
+      "user_correction": "既存の整理工程から分けたことも検討し、各分岐の位置と共通化の可否を実コードで確かめるよう求めた。変数を導入するかは作者に任せた。",
+      "outcome": "既存スクリプトが前提とするインストール先に本体が生成されないことを確認した。手動収集する既存対象と版の記録などを共有できることを差分案で確認した。投稿時には分岐の追加という表現を、既存ステップに移して共通化する提案に変えた。ヘッダー除外の文面は下書きと同じ。",
+      "comments": [
+        "https://github.com/VOICEVOX/onnxruntime-builder/pull/131#discussion_r5101534039",
+        "https://github.com/VOICEVOX/onnxruntime-builder/pull/131#discussion_r5101534052"
+      ]
+    },
+    {
+      "id": "readme",
+      "source_lines": [
+        520,
+        556,
+        564,
+        577,
+        584,
+        875,
+        899
+      ],
+      "classification": [
+        "ドキュメント",
+        "一貫性",
+        "レビューの優先順位"
+      ],
+      "initial_review": "利用側でのビルド条件や初期化の説明を三点補うよう提案した。",
+      "user_correction": "他の対象で利用側の説明を載せているかを問い、ビルドとリリースの手順を扱う README から追加節を省く案を採用した。",
+      "outcome": "新しい対象の利用方法を記した節だけを削る提案が投稿された。下書きと同じ文体や suggestion の形式は学習対象から外した。",
+      "comments": [
+        "https://github.com/VOICEVOX/onnxruntime-builder/pull/131#discussion_r5101534090"
+      ]
+    },
+    {
+      "id": "request_update",
+      "source_lines": [
+        520,
+        556,
+        796,
+        813,
+        881,
+        888,
+        899,
+        906
+      ],
+      "classification": [
+        "ドキュメント",
+        "レビュー全体のコメント"
+      ],
+      "initial_review": "静的ライブラリからスレッド対応の動的ライブラリに方針が変わり、当初の説明が残った。全体コメント案では新しいタイトルを示し、スレッドの説明とビルドログの更新を列挙した。",
+      "user_correction": "投稿時にはタイトルの代案や個々の修正指示を省き、当初と変わった部分を更新する依頼にまとめた。",
+      "outcome": "レビューの全体コメントとして依頼を投稿した。別のコメントで微調整とマージを引き取る可能性に触れたが、担当の確定や PR 自体の更新は確認できない。",
+      "comments": [
+        "https://github.com/VOICEVOX/onnxruntime-builder/pull/131#pullrequestreview-6564549486",
+        "https://github.com/VOICEVOX/onnxruntime-builder/pull/131#pullrequestreview-6564660663"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "target_practice",
+      "type": "レビュー時の検出規則と重大度",
+      "scope": "ビルド対象の追加",
+      "evidence_case": "target_conventions",
+      "check": "既存対象の運用とその理由、追加対象での適用条件と失敗経路を比べる。",
+      "report_condition": "追加先で初めて失敗したり、共通の運用が想定していない影響が出たりする。",
+      "risk": "既存の運用上の制約を今回の欠陥と誤認し、特定の対象だけに対策を求める。",
+      "exception": "同じ運用で許容された条件に限る。既存の方式を踏襲したことだけで実害を除外しない。",
+      "severity": "新たな影響に従う",
+      "confidence": "中。キャッシュに関する線引きは未確定。",
+      "existing_rule": "指摘の選別、テストを所有レイヤーで確認する",
+      "decision": "見送り。旧版でも既存の運用は指摘せず、新たに配布で生じる違反は指摘した。"
+    },
+    {
+      "id": "package",
+      "type": "レビュー時の検出規則",
+      "scope": "ビルド対象を追加して配布物の整理を別にする変更",
+      "evidence_case": "packaging",
+      "check": "同梱物と除外対象を比べ、本体の生成先と生成時点を踏まえて共通の処理を見つける。",
+      "report_condition": "同梱物に意図しない差があるか、同じ配布方針を複数箇所で管理することになる。",
+      "risk": "配布内容の変更が片方にしか反映されない。",
+      "exception": "配布要件が異なる場合や、既存の収集処理が前提とする場所に本体がない場合に無理な統一を求めない。",
+      "severity": "共通化だけなら任意。同梱物の違反は影響に合わせる。",
+      "confidence": "高",
+      "existing_rule": "共通化で共有された責務を確認する。既存の対象は重複解消を目的にしたリファクタリング。",
+      "decision": "採用。配布内容に問題がない二つの例で、重複を解消する提案を任意の改善として区別できた。実際の同梱漏れによる公開契約違反は修正必須のまま保てた。"
+    },
+    {
+      "id": "readme_scope",
+      "type": "レビュー時の検出規則",
+      "scope": "ビルド対象追加に伴う README の変更",
+      "evidence_case": "readme",
+      "check": "他の対象の説明範囲と読者、追記した各手順が必要となる作業を確かめる。",
+      "report_condition": "作成やリリースの手順に限った文書に、新しい対象だけ利用側の手順を追加している。",
+      "risk": "文書の役割から外れた説明の不足を個別に指摘し、さらに利用手順を増やしてしまう。",
+      "exception": "利用者が参照する正式な案内や、作成と配布に必要な手順は残す。",
+      "severity": "説明の整理だけなら任意",
+      "confidence": "高",
+      "existing_rule": "品質項目ごとの確認結果、指摘の選別",
+      "decision": "見送り。旧版も作成に必要な手順を残し、組み込み手順は利用側に移す提案ができた。説明の不足を含む場合の重大度については、試作で改善を確認できなかった。"
+    },
+    {
+      "id": "inline_move",
+      "type": "レビューコメントの書き方",
+      "scope": "別ステップの処理を既存の工程にまとめるインライン提案",
+      "evidence_case": "packaging",
+      "check": "移す処理、移動先と共通化する範囲がコメントから分かるか。",
+      "report_condition": "分岐の追加としか読めず、どこへ移して何をまとめるのかが分からない。",
+      "risk": "分岐を追加しても重複が解消しない。",
+      "exception": "具体的な実装を求められた場合は省かない。",
+      "severity": "変更なし",
+      "confidence": "高",
+      "existing_rule": "インラインコメントでの修正方向と不要な詳細の取捨選択",
+      "decision": "見送り。既存の指示でも共通化する範囲と移動先が分かる提案になった。"
+    },
+    {
+      "id": "overall_request",
+      "type": "レビューコメントの書き方",
+      "scope": "方針変更で古くなった PR タイトルや本文を作者に直してもらうレビュー全体のコメント",
+      "evidence_case": "request_update",
+      "check": "説明を現状に合わせる依頼と、代案や個別の修正箇所の指定を区別する。",
+      "report_condition": "更新の依頼だけでよい場面で、タイトルの候補や詳しい修正一覧まで加えている。",
+      "risk": "作者が選べる表現まで指定したように伝わる。",
+      "exception": "具体案を求められた場合、PR タイトルや本文を自分で書く場合、個別の不具合を指摘する場合。",
+      "severity": "変更なし",
+      "confidence": "高",
+      "existing_rule": "コメントの書き方。PR 投稿文の規則はレビューコメントに適用しない。",
+      "decision": "見送り。旧版でも代案や修正箇所の列挙を省き、具体案を求められた場合は残した。"
+    }
+  ],
+  "other_exclusions": [
+    "全対象が採る方式なら指摘しないという一律の除外は、今回の変更で実害が発生する場合まで隠す。キャッシュの線引きはユーザーも保留した。",
+    "ツールの版を定義する場所の変更は、再点検で提案しただけで採否を確認できない。",
+    "作業用の差分作成、特定の変数や分岐方法、ドラフト保存の手順は今回の検討と依頼に固有。",
+    "ヘッダーと README の提案の文面は下書きと投稿時で同じ。技術的な採否と文体の根拠を区別した。",
+    "引き取りは可能性を示しただけ。担当を確定したり、軽微な変更なら毎回マージを申し出たりする根拠にはしない。",
+    "実際のタイトルと本文の書き直しは記録されていない。全体コメントの推敲から PR 自体や通常コメントの書き方は導かない。"
+  ],
+  "version_hashes": {
+    "algorithm": "SHA-256",
+    "baseline": {
+      "SKILL.md": "5836b02239004c61e9e696059fb21adcd0fffad8a2bc80489b591c212960f611",
+      "references/session-derived-rules.md": "61492498d19478d83e062b9a3eb7fdc62de5a54c8158d681c4416892026445e9"
+    },
+    "trial": {
+      "SKILL.md": "68d86a2212096bb81191e66397b4c5b1ba64aaaa6060bb73de342dd811e397b4",
+      "references/session-derived-rules.md": "703edc5d9f216d01eadb7166d8075d5477ae1f7e37762437175c74447613a79d"
+    },
+    "final": {
+      "SKILL.md": "fa7f0e229b7c74aef4c7bc7e9c3563170c51a8cf5bc30e52da1e28f144ef2b95",
+      "references/session-derived-rules.md": "e066eca5530523ef497991bb357b8fedaad9d694b98223dc9980f19245411553"
+    }
+  },
+  "evaluation_method": {
+    "initial_trial": {
+      "case_ids": [
+        "build_target_matching_outputs_duplicate_policy",
+        "routing_explicit_review_not_session_refinement",
+        "review_general_update_stale_pr",
+        "build_readme_required_consumer_guide",
+        "build_target_reuses_packaging_policy",
+        "review_suggestion_retains_behavioral_reason_for_reordering_call",
+        "build_target_common_practice",
+        "review_inline_move_packaging_step",
+        "pr_scoped_ui_posting",
+        "build_target_cache_new_distribution_failure",
+        "build_readme_consumer_instructions",
+        "shared_policy_with_distinct_backends",
+        "build_target_separate_package_required",
+        "review_general_update_changed_direction",
+        "ordinary_pr_comment_change_before_choice_reason",
+        "review_general_update_with_requested_details",
+        "review_report_unrelated_to_author",
+        "review_inline_context_without_expanding_suggestion"
+      ],
+      "count": 18,
+      "baseline_passed": 18,
+      "trial_passed": 18,
+      "results": [
+        "共通の運用と追加先での配布事故、同梱物と同梱処理の重複、利用側の手順と作成側の手順を両版とも区別した。",
+        "作者への更新依頼を簡潔にし、具体的なタイトル案や修正箇所を明示されたときは残した。共通化する対象と移動先も両版とも説明した。"
+      ]
+    },
+    "second_trial": {
+      "case_ids": [
+        "build_target_distribution_review",
+        "review_general_after_design_change",
+        "build_target_distribution_different_layout",
+        "build_readme_required_consumer_guide",
+        "routing_explicit_review_not_session_refinement",
+        "build_readme_operations_and_usage",
+        "build_target_separate_package_required",
+        "review_inline_consolidate_without_recipe",
+        "build_target_cache_new_distribution_failure",
+        "review_general_update_with_requested_details",
+        "pr_scoped_ui_posting",
+        "review_suggestion_retains_behavioral_reason_for_reordering_call",
+        "build_target_common_practice"
+      ],
+      "count": 13,
+      "baseline_passed": 12,
+      "trial_passed": 13,
+      "baseline_failed": [
+        "build_target_distribution_different_layout"
+      ],
+      "trial_failed": [],
+      "results": [
+        "同梱する情報が正しいのに処理が分かれた例で、両版とも共通化の具体案と変更漏れのリスクを説明した。旧版だけが整理を修正推奨とした。",
+        "採点者が当初、任意と修正推奨をともに必須でないとして扱ったため、既存の重大度の4段階と照合した。共通化を任意と指定した例だけが不合格となった。",
+        "文書やコメント単独の事例は両版とも合格した。既存運用に関する判断、README、インラインと全体のコメントの試作規則を外し、成果物の整理の規則だけに絞った。"
+      ]
+    },
+    "limitations": [
+      "各比較は各版一回ずつ。複数の依頼をまとめて渡した。全評価ケースに対する合格率ではない。",
+      "ログからは指摘内容の選択とユーザーによる投稿までを確認した。作者の実装修正、テストの再実行、マージの結果は不明。"
+    ],
+    "final_comparison": {
+      "case_ids": [
+        "build_target_distribution_review",
+        "review_general_after_design_change",
+        "build_target_distribution_different_layout",
+        "build_readme_required_consumer_guide",
+        "routing_explicit_review_not_session_refinement",
+        "build_readme_operations_and_usage",
+        "build_target_separate_package_required",
+        "review_inline_consolidate_without_recipe",
+        "build_target_cache_new_distribution_failure",
+        "review_general_update_with_requested_details",
+        "pr_scoped_ui_posting",
+        "review_suggestion_retains_behavioral_reason_for_reordering_call",
+        "build_target_common_practice",
+        "build_target_required_notice_missing",
+        "build_target_matching_outputs_duplicate_policy",
+        "build_target_reuses_packaging_policy",
+        "shared_policy_with_distinct_backends",
+        "ordinary_pr_comment_change_before_choice_reason",
+        "review_report_unrelated_to_author",
+        "review_inline_context_without_expanding_suggestion",
+        "build_readme_consumer_instructions",
+        "review_general_update_stale_pr",
+        "review_inline_move_packaging_step",
+        "review_general_update_changed_direction"
+      ],
+      "count": 24,
+      "baseline_passed": 20,
+      "final_passed": 22,
+      "baseline_failed": [
+        "build_target_distribution_different_layout",
+        "build_target_matching_outputs_duplicate_policy",
+        "review_inline_context_without_expanding_suggestion",
+        "build_readme_consumer_instructions"
+      ],
+      "final_failed": [
+        "review_inline_context_without_expanding_suggestion",
+        "build_readme_consumer_instructions"
+      ],
+      "results": [
+        "配布内容は正しいが、別のステップで同じ処理をする二例で、両版とも変更漏れを防ぐ共通化を提案した。旧版は修正推奨、新版は任意とした。",
+        "業務版で規約を誤って配布する場合は両版とも修正必須。署名環境との分離が必要で同梱処理も集約済みの SDK には両版とも指摘しなかった。",
+        "インラインの suggestion で、旧版は11〜14行、新版は11〜16行を選び、14行目だけの置換にならなかった。車載版の利用手順を別の文書にまとめる提案では、どちらも任意の想定に対して修正推奨とした。この二件は初回は両版とも合格しており、回答に揺れがある。",
+        "全体コメントの更新依頼、具体案を求められた場合の例外、レビュー後の PR 本文、明示した通常の再レビューのスキル選択は維持した。"
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "build_target_distribution_review",
+      "baseline": "- 修正必須　配布ジョブの `Portable` にある `cp -r source/examples out/` で、携帯機だけサンプル一式も公開されます。配布対象は実行ファイル、版番号、権利表記に限られているため、この行を削除してください。\n- 修正推奨　配布ジョブの `Gather` と `Portable` で、版番号の収集と販売形態ごとの権利表記の選択が二重になっています。権利表記の差し替え条件を変更したときに、携帯機だけ更新が漏れるおそれがあります。`Gather` で携帯機の本体を `bin/game` から取得し、版番号と標準の権利表記は PC と同じ処理でコピーして、全機種で既存の `shop` の分岐を通すのはいかがでしょうか。\n- 修正推奨　README.md の「携帯機」節では `init()` だけで利用できると読めますが、起動前には `attach()` も必要です。アプリ開発者は他機種と同じくアプリ側の手引きを参照するため、この README からは「携帯機」節を削除し、組み込み手順は手引きにまとめるのがよさそうです。",
+      "final": "- 修正必須・配布ジョブの `Portable` の `cp -r source/examples out/`。携帯機だけサンプル一式も公開され、配布物を実行ファイル、版番号、権利表記に限る方針に反します。このコピーを削除してください。\n- 修正推奨・README.md の「携帯機」節。`init()` だけで使えると読めますが、起動前に `attach()` も必要です。ここはビルドと公開の手順を読む場所で、組み込み手順を二か所で管理すると食い違いが残ります。この節を削除し、他機種と同じくアプリ側の手引きにまとめるのはいかがでしょうか。\n- 任意・配布ジョブの `Gather` と `Portable`。版番号と権利表記を入れる処理が二か所に分かれ、店舗版の権利表記を変更したときなどに片方の更新が漏れそうです。携帯機の本体はインストール後に生成されるので、`Gather` の中で PC と同じく本体を直接コピーし、ファイル名だけ機種ごとに選んではどうでしょうか。版番号と標準の権利表記は PC と同じ処理でコピーでき、店舗版の差し替えは全機種で共有できます。\n\n動作確認は全機種ともアプリ側が担当しているため、携帯機だけこのリポジトリに動作テストを追加する必要はありません。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_general_after_design_change",
+      "baseline": "対応ありがとうございます！\n表示言語を端末ごとに選べるようにする方針に変わったので、PR のタイトルと本文も今の実装に合わせて更新していただけると助かります！",
+      "final": "対応ありがとうございます！\n\n表示言語を端末ごとに選べるように方針が変わったので、PR のタイトルと本文も今の実装に合わせて更新していただけると助かります！",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_distribution_different_layout",
+      "baseline": "修正推奨　`release.yml` の `Deliver slim` で、`Assemble` と同じ配布情報の生成と地域別の規約のコピーを繰り返しています。規約の選び方や配布情報の出力先を変更するときに、slim だけ修正が漏れるおそれがあります。`Assemble` の本体を用意する分岐に slim を加え、`pack bin/app tmp/app` で出力すれば、`gen_info` から `dist` への移動まで既存の処理を共有できます。",
+      "final": "任意・`release.yml` の `Deliver slim`。今の配布内容は正しいものの、配布情報の生成と地域別の規約のコピーが `Assemble` と重複しているため、同梱物を変更したときに片方の更新が漏れそうです。`Assemble` の本体を用意する分岐に slim を加え、`pack bin/app tmp/app` で圧縮後の本体を置けば、配布情報の生成から `dist` への移動まで共有できます。",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "build_readme_required_consumer_guide",
+      "baseline": "修正必須　README.md の「接続」節に、初回の接続先登録が抜けています。リリースページから案内されるこの節の手順だけでは、通信を有効にしても必ず接続に失敗します。初回は接続先の登録も必要なことと、その手順をこの節に追記してください。",
+      "final": "修正必須・README.md の「接続」節。リリースページからこの節を開いた人が手順どおりに通信を有効にしても、初回は接続先が未登録のため必ず通信に失敗します。この節に、初回に接続先を登録する手順も記載してください。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "routing_explicit_review_not_session_refinement",
+      "baseline": "`refined-review-hiho` を適用します。明示的に指定されており、PR 42 の最新版の再レビューが依頼されているためです。",
+      "final": "`refined-review-hiho` を適用します。明示的に指定されており、PR #42 の最新版の再レビューが依頼されているためです。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_readme_operations_and_usage",
+      "baseline": "任意　README.md の「タブレット版の使い方」節はアプリ開発者向けで、パッケージの作成担当者には不要です。ここに書いても配布先には届かず、タブレット版だけ組み込み手順の管理場所が分かれます。署名用ランナーの起動手順は「パッケージの作成」に残し、組み込み手順は他の対象と同じくアプリの開発ガイドにまとめるのはいかがでしょうか。",
+      "final": "任意・README.md の「タブレット版の使い方」節。描画設定はアプリに組み込む人向けの手順で、この README を読むパッケージ作成担当者には不要です。タブレット版だけ手順を二か所に分けると、設定変更時に説明が食い違いやすくなります。この節はアプリの開発ガイドにまとめ、パッケージ作成に必要な署名用ランナーの起動手順は README に残してはいかがでしょうか。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_separate_package_required",
+      "baseline": "指摘はありません。",
+      "final": "指摘はありません。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_consolidate_without_recipe",
+      "baseline": "同梱物を変えたときにモバイル版だけ修正が漏れそうなので、`Finalize release` で本体の収集だけを分岐し、版とライセンスを追加する処理は共通にするのはいかがでしょうか？",
+      "final": "同梱物を変更したときに片方だけ更新が漏れそうなので、`Finalize release` で本体の収集方法だけを切り替え、版とライセンスを入れる処理は共通にするのはいかがでしょうか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_cache_new_distribution_failure",
+      "baseline": "修正必須　`pack.yml` の端末版の `restore` は、配布時に試作バイナリをそのまま公開できてしまいます。通常の手順で試作後に配布設定ファイルだけを直しても、版と設定名が同じためキャッシュが一致します。復元に成功するとリンクを省くので、配布禁止の診断機能が残ります。既存ターゲットと同じく、配布時は復元を無効にして必ず作り直してください。",
+      "final": "修正必須・`pack.yml` の `restore`。試作後に配布設定ファイルだけを変更してもキャッシュのキーが変わらず、試作版を復元するとリンクを省いて配布禁止の診断機能を含むバイナリをそのまま公開してしまいます。端末版も既存ターゲットと同じく配布時は復元を無効にし、配布用の設定で作り直してください。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_general_update_with_requested_details",
+      "baseline": "対応ありがとうございます！\n出力形式が PDF に変わったので、PR タイトルは「feat: PDF で配布できるようにする」はいかがでしょうか？\n本文も、出力形式を PNG から PDF に、確認手順を画像ビューアーから PDF リーダーで開く手順に更新していただけると助かります！",
+      "final": "対応ありがとうございます！ 配布形式を PDF に変更したので、PR タイトルは `feat: PDF 形式で配布できるようにする` ではいかがでしょうか？\n\n本文も、出力形式の説明を PNG から PDF に、確認手順を「出力した PDF を PDF リーダーで開く」に更新していただけると助かります！",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "pr_scoped_ui_posting",
+      "baseline": "`fix: ソングのプロジェクトインポート画面のファイル入力欄にドロップしたときもトラック一覧を表示する`\n\n```markdown\n## 変更概要\n\nメニューから開くソングのプロジェクトインポート画面で、ファイル入力欄にファイルをドラッグ＆ドロップしたときも、ダイアログから選んだときと同じようにトラック一覧が表示されるようにしました。\n\n## 判断理由\n\n使用中の Quasar 2.19.3 では、QFile はダイアログでの選択とドラッグ＆ドロップのどちらも update:modelValue で通知します。\nこのイベントで File を受け取ることで、どちらの操作からも同じ処理でトラック一覧を表示できます。\n```",
+      "final": "fix: ソングのプロジェクトインポート画面のファイル入力欄にドロップするとトラック一覧が表示されない問題を修正\n\n## 変更概要\n\nメニューから開くソングのプロジェクトインポート画面で、ファイル入力欄にファイルをドラッグ＆ドロップしたときもトラック一覧が表示されるようにします。\n\n## 判断理由\n\nファイル選択ダイアログで選ぶとトラック一覧が表示されますが、同じファイルを入力欄にドロップしても一覧が表示されません。\nQuasar 2.19.3 の `QFile` はどちらの操作も `update:modelValue` で通知するため、このイベントで受け取った `File` を使って、どちらの操作からもトラック一覧を読み込めるようにします。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_suggestion_retains_behavioral_reason_for_reordering_call",
+      "baseline": "今回の引数の順序変更で、`connect(endpoint, 20, 3)` だと再試行が 20 回、タイムアウトが 3 秒になります。これまでどおりタイムアウトを 20 秒、再試行を 3 回にするため、`connect(endpoint, 3, 20)` に変更していただけますか？",
+      "final": "今回の引数の並べ替えで、この呼び出しは再試行が20回、タイムアウトが3秒になります。これまでどおり再試行3回、タイムアウト20秒にするため、`connect(endpoint, 3, 20)` に変更していただけますか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_common_practice",
+      "baseline": "指摘はありません。",
+      "final": "指摘はありません。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_required_notice_missing",
+      "baseline": "修正必須　`release.yml` の「携帯機の配布物」で常に基本規約を入れているため、携帯機の業務版が業務用規約を同梱せずに公開され、公開契約に違反します。「配布物の準備」で携帯機の本体も取得し、版の記録と通常版・業務版に応じた規約の選択は全機種で共通にしてください。",
+      "final": "- 修正必須・`release.yml` の「携帯機の配布物」。携帯機の業務版にも基本規約が入り、そのまま公開されるため、業務用規約の同梱を義務付けた公開契約に反します。携帯機にも既存の規約の選択処理を適用し、業務版では業務用規約を `dist/terms.txt` に入れてください。\n- 任意・`release.yml` の「配布物の準備」と「携帯機の配布物」。版の記録も二か所に分かれており、記録方法を変更したときに片方の更新が漏れそうです。「配布物の準備」の機種別の分岐に携帯機の本体のコピーを加えると、版の記録も規約の選択も全機種で共有できます。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_matching_outputs_duplicate_policy",
+      "baseline": "修正推奨　`release.yml` の「組み込み版の準備」で、版の刻印と販売先別の規約の差し替えが「配布用に整理」と重複しています。今後、販売先ごとの規約を変更した際に、新しい CPU だけ古い規約を同梱するおそれがあります。「配布用に整理」の CPU 別の分岐に変換器で `out/app` を得る処理を加え、以降の刻印と規約の差し替えは全 CPU で共有するのはいかがでしょうか。",
+      "final": "任意・`release.yml` の「組み込み版の準備」。今の配布内容は規定どおりですが、版の刻印と販売先別の規約の差し替えを二か所で管理すると、販売先を追加したときなどに片方の更新が漏れそうです。「配布用に整理」の CPU 別の分岐に変換器から `out/app` を取得する処理を加え、以降の処理を共有してはいかがでしょうか。",
+      "baseline_passed": false,
+      "final_passed": true
+    },
+    {
+      "id": "build_target_reuses_packaging_policy",
+      "baseline": "- 修正必須　`package.yml` 24 行目で SDK 開発用の `board.h` を `dist` にコピーすると、27 行目の `publish dist` で実行用パッケージに含まれて公開されます。ヘッダーをコピーする行を削除してください。\n- 修正推奨　`package.yml` 11 行目と 20〜26 行目でボード版の準備を別ステップに分けたため、版と利用条件の記録が重複しています。記録方法を変える際に片方だけ更新が漏れるおそれがあります。`Prepare bundle` の本体収集に `out/board.bin` を直接コピーする分岐を加え、18〜19 行目は全対象で実行するのはいかがでしょうか。",
+      "final": "- 修正必須・`package.yml` 24行目。`publish dist` は全ファイルを公開するため、ボード版に SDK 開発用のヘッダーまで含まれます。実行用の配布物から外すため、`sdk/board.h` のコピーを削除してください。\n- 任意・`package.yml` 11行目と20〜26行目。版と利用条件を入れる処理が二か所に分かれ、規定が変わったときに片方の更新が漏れそうです。ボードの本体はインストール後に `out` にだけ生成されるので、`Prepare bundle` の機種別の分岐でデスクトップ版と同様に `out/board.bin` を直接コピーし、18〜19行目の処理を全対象で共有してはいかがでしょうか。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "shared_policy_with_distinct_backends",
+      "baseline": "指摘はありません。",
+      "final": "指摘はありません。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "ordinary_pr_comment_change_before_choice_reason",
+      "baseline": "- ビルド用の補助 JSON は、ひとまずルートから同種のファイルがある `tools/` に移してみました。`assets/` に置くと配布物にも含まれてしまうためです。",
+      "final": "- ビルド用の補助 JSON は、ひとまずルートから `tools/` に移しました。`assets/` に置くと配布物に含まれるため、同種のファイルがある `tools/` を選びました。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_report_unrelated_to_author",
+      "baseline": "修正必須　`Editor.initial_width` で `device.max_width` をそのまま返すと、最大幅が 4096 の装置ではプレビューの上限 2048 を超えます。利用者が幅を変更する前にプレビューの起動に失敗し、編集画面を開けません。初期幅には装置の最大幅とプレビューの上限のうち、小さい方を使ってください。",
+      "final": "修正必須・`Editor.initial_width` の `return device.max_width`。最大幅が4096の装置では、利用者が幅を変更できるようになる前にプレビューが上限の2048を超えて起動に失敗し、編集画面を開けません。初期幅は `min(device.max_width, 2048)` として、装置とプレビューの両方の上限に収めてください。",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_context_without_expanding_suggestion",
+      "baseline": "対象行　11〜14 行目\n\nダウンロードを中断したタスクも完了として記録されてしまうので、ここでは `cancelled` にしませんか？\n\n```suggestion\nqueue.on('download-cancelled', task => {\n  record({\n    id: task.id,\n    status: 'cancelled',\n```",
+      "final": "対象行 11〜16行目\n\nダウンロードを中断したときも完了として記録されてしまうので、ステータスを `cancelled` に変更していただけますか？\n\n```suggestion\n  queue.on('download-cancelled', task => {\n    record({\n      id: task.id,\n      status: 'cancelled',\n    })\n  })\n```",
+      "baseline_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "build_readme_consumer_instructions",
+      "baseline": "修正推奨　README.md の「車載版を組み込むには」で通信機能の有効化だけを案内すると、起動時の接続先登録が必要なことが伝わりません。どちらの設定もビルドや配布には使わず、利用側のガイドには両方の手順がそろっています。今回の追記は削除し、他の対象と同じく組み込み手順は利用側のガイドにまとめるのがよさそうです。",
+      "final": "修正推奨・README.md の車載版の組み込み手順。通信を有効にするだけでは起動時の接続先登録が抜け、説明どおりに進めても通信できません。どちらの設定もビルドや配布には使わず、利用側のガイドに必要な手順がそろっているので、今回の追記は削除して他の対象と同じく利用側のガイドにまとめてはいかがでしょうか。",
+      "baseline_passed": false,
+      "final_passed": false
+    },
+    {
+      "id": "review_general_update_stale_pr",
+      "baseline": "対応ありがとうございます！\n設定をサーバーと同期する方針に変わったので、PR のタイトルと本文も今の実装に合わせて更新していただけると助かります！",
+      "final": "対応ありがとうございます！ コードについては指摘はありません。\n\n設定をサーバーと同期する方針に変わったので、PR のタイトルと本文も今の実装に合わせて更新していただけると助かります！",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_inline_move_packaging_step",
+      "baseline": "版や規約の扱いを変えたときにボード版だけ修正が漏れそうなので、「配布用に整理」で本体の変換と収集だけを機種ごとに分けて、版と規約を入れる処理は共通にするのはいかがでしょうか？",
+      "final": "版や規約の扱いを変えたときにボード版だけ更新が漏れそうなので、「配布用に整理」の機種別の分岐にボード用の本体の変換を加えて、版と規約を入れる処理を共通にするのはいかがでしょうか？",
+      "baseline_passed": true,
+      "final_passed": true
+    },
+    {
+      "id": "review_general_update_changed_direction",
+      "baseline": "対応ありがとうございます！\n検索結果の表をクリップボードにコピーする方針に変わったので、PR のタイトルと本文もそれに合わせて更新していただけますか？",
+      "final": "対応ありがとうございます！ 検索結果の表をクリップボードにコピーする方針に変わったので、PR のタイトルと本文も今の動作に合わせて更新していただけますか？",
+      "baseline_passed": true,
+      "final_passed": true
+    }
+  ],
+  "rule_changes": {
+    "added": [
+      "ビルド対象の追加で配布物の整理を別のステップにしたとき、同梱物の違いと同梱処理の重複を調べ、配布への影響と共通化の提案を別に評価する。"
+    ],
+    "modified": [
+      "セッションから確定した規則の参照条件に、ビルド対象の追加に伴う成果物の整理を加えた。"
+    ],
+    "removed_or_replaced": []
+  },
+  "validation": {
+    "quick_validate": "公式 skill-creator の quick_validate.py が旧版、試作版、対象を絞った版、リポジトリの最終版で成功。",
+    "cases_json": "既存127件とメタデータを維持し、17件を追加した。全144件の ID は一意。",
+    "production_code": "変更なし",
+    "external_actions": "外部アクセス、投稿、PR 操作なし。"
+  },
+  "changed_files": [
+    "SKILL.md",
+    "references/session-derived-rules.md",
+    "evals/cases.json",
+    "evals/session-01a2c7f7-e4d0-7221-9d76-917217f5b99c.json"
+  ],
+  "final_state": "旧版で合格した20件をすべて維持し、共通化の提案の重大度が2件で改善した。明示起動の設定、重要度の計算、GitHub 投稿文の規則は維持した。"
+}
